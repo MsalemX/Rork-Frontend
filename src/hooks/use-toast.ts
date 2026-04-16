@@ -1,0 +1,29 @@
+import { toast as sonnerToast } from 'sonner';
+
+interface ToastOptions {
+  title?: string;
+  description?: string;
+  variant?: 'default' | 'destructive';
+}
+
+export function useToast() {
+  const toast = (options: ToastOptions | string) => {
+    if (typeof options === 'string') {
+      sonnerToast.success(options);
+    } else {
+      if (options.variant === 'destructive') {
+        sonnerToast.error(options.title, {
+          description: options.description
+        });
+      } else {
+        sonnerToast.success(options.title, {
+          description: options.description
+        });
+      }
+    }
+  };
+
+  return { toast };
+}
+
+export { sonnerToast as toast };
